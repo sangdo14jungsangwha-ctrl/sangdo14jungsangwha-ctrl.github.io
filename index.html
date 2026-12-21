@@ -66,7 +66,7 @@
 <section data-k="press"><h2>언론보도 현황</h2>
 <p class="newsnote">상도14구역을 다룬 언론 보도를 2~3줄로 요약했습니다. 요약은 기사가 전한 내용이며, 익명·주장은 그렇다고 밝혔습니다. 자세한 내용은 사진이나 버튼을 눌러 원문에서 확인해 주세요.</p>
 {% assign press = site.press | where_exp: "p", "p.hidden != true" | sort: "date" | reverse %}{% include order.html posts=press order=site.data.order.press %}{% assign press = ordered %}
-{% for p in press %}<article class="pcard">
+{% for p in press %}<article class="pcard" id="press-{{ p.path | split: '/' | last | remove: '.md' }}">
 {% if p.image and p.image != "" %}<a class="pimg" href="{{ p.link }}" target="_blank" rel="noopener"><img src="{{ p.image }}" alt="{{ p.title | escape }} 기사 사진" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"></a>
 <p class="pcredit">{{ p.image_credit | escape }}</p>{% endif %}
 <h3 class="ptitle"><a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.title | escape }}</a></h3>
@@ -228,7 +228,7 @@ document.querySelectorAll('.fsz button').forEach(function(b){b.addEventListener(
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt('길게 눌러 복사하세요',t)})}else{prompt('길게 눌러 복사하세요',t)}}
 document.querySelectorAll('details.doc[id]').forEach(function(d){var b=document.createElement('button');b.type='button';b.className='plink';b.innerHTML='🔗 이 글 링크 복사';
 b.addEventListener('click',function(){cp(location.origin+location.pathname+'#'+d.id,b)});var w=document.createElement('div');w.className='plinkw';w.appendChild(b);d.appendChild(w)});
-function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(!d||d.tagName!=='DETAILS')return;var sec=d.closest('section[data-k]');if(sec&&sec.hidden&&window.show)show(sec.dataset.k);d.open=true;setTimeout(function(){d.scrollIntoView({block:'start'})},60)}
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(!d||(d.tagName!=='DETAILS'&&d.tagName!=='ARTICLE'))return;var sec=d.closest('section[data-k]');if(sec&&sec.hidden&&window.show)show(sec.dataset.k);if(d.tagName==='DETAILS')d.open=true;setTimeout(function(){d.scrollIntoView({block:'start'})},60)}
 window.addEventListener('hashchange',go);go()})();</script>
 {% if site.data.site.kakao and site.data.site.kakao != "" %}<div class="kbar"><a class="kbar-go" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener">💬 소유주 단톡방 바로 입장하기</a><button type="button" class="kbar-up" aria-label="맨 위로">↑ 위로</button></div>
 <script>(function(){var u=document.querySelector('.kbar-up');if(u)u.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});document.body.classList.add('haskbar')})();</script>{% endif %}
