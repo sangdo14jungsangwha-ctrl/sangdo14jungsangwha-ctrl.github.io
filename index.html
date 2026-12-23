@@ -64,7 +64,7 @@
 </div>
 </section>
 <section data-k="press"><h2>언론보도 현황</h2>
-<p class="newsnote">상도14구역을 다룬 언론 보도를 2~3줄로 요약했습니다. 요약은 기사가 전한 내용이며, 익명·주장은 그렇다고 밝혔습니다. 자세한 내용은 사진이나 버튼을 눌러 원문에서 확인해 주세요.</p>
+<p class="newsnote">상도14구역을 다룬 언론 보도를 2~3줄로 요약했습니다. 요약은 기사가 전한 내용이며, 익명·주장은 그렇다고 밝혔습니다. 자세한 내용은 제목이나 버튼을 눌러 원문에서 확인해 주세요.</p>
 {% assign press = site.press | where_exp: "p", "p.hidden != true" | sort: "date" | reverse %}{% include order.html posts=press order=site.data.order.press %}{% assign press = ordered %}
 {% for p in press %}<article class="pcard" id="press-{{ p.path | split: '/' | last | remove: '.md' }}">
 {% if p.image and p.image != "" %}<a class="pimg" href="{{ p.link }}" target="_blank" rel="noopener"><img src="{{ p.image }}" alt="{{ p.title | escape }} 기사 사진" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"></a>
