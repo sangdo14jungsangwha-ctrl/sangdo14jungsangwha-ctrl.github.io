@@ -138,7 +138,7 @@
 </details>
 {% else %}<p class="empty">아직 올라온 답변이 없습니다.</p>{% endfor %}
 </section>
-{% if site.data.site.contact and site.data.site.contact != "" %}<footer>문의: {{ site.data.site.contact | escape }}</footer>{% endif %}
+{% if site.data.site.contact and site.data.site.contact != "" %}<footer>문의: {{ site.data.site.contact | escape }}<br><a href="{{ '/privacy.html' | relative_url }}"><b>개인정보 처리방침</b></a></footer>{% endif %}
 </div>
 <script>
 function show(f){
